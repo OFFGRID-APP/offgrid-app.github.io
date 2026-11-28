@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OFFGRID — навигатор для квадроциклов и внедорожников без интернета</title>
+<meta name="description" content="OFFGRID — приложение для iPhone: маршруты по грунтовкам и лесным дорогам для квадроциклов, багги и внедорожников. Карта, прокладка и голосовые подсказки без интернета.">
+<link rel="canonical" href="https://offgrid-app.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OFFGRID — навигатор для квадроциклов и внедорожников без интернета">
+<meta property="og:description" content="OFFGRID — приложение для iPhone: маршруты по грунтовкам и лесным дорогам для квадроциклов, багги и внедорожников. Карта, прокладка и голосовые подсказки без интернета.">
+<meta property="og:url" content="https://offgrid-app.github.io/">
+<meta property="og:image" content="https://offgrid-app.github.io/img/icon.png">
+<meta name="theme-color" content="#070B10">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Roboto+Condensed:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#070B10}
+a{color:#E6D3A3;text-decoration:none}a:hover{color:#F5EBD2}
+.hero{background:#070B10 url(img/forest_dawn.svg) center bottom / cover no-repeat}
+.band{background:#070B10 url(img/forest_night.svg) center 70% / cover no-repeat}
+
+/* тёплый свет за курсором: один слой поверх всего сайта, без резких границ между частями */
+.light{position:fixed;inset:0;pointer-events:none;z-index:50;mix-blend-mode:screen;opacity:0;transition:opacity .9s ease}
+.light.soft{background:radial-gradient(circle at var(--lx,50%) var(--ly,50%),rgba(245,228,186,.55) 0,rgba(236,215,165,.30) 60px,rgba(230,211,163,.14) 170px,rgba(230,211,163,.05) 320px,rgba(230,211,163,0) 480px)}
+.light.sun{background:radial-gradient(circle at var(--lx,50%) var(--ly,50%),rgba(255,250,230,.95) 0,rgba(255,240,200,.85) 22px,rgba(255,222,160,.45) 70px,rgba(240,200,140,.18) 190px,rgba(230,190,130,0) 380px)}
+.light.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="light soft" aria-hidden="true"></div>
+<div class="light sun" aria-hidden="true"></div>
+<div style="background: #070B10; color: #E8F4FA; font-family: 'Avenir Next Condensed', 'Roboto Condensed', sans-serif; font-size: 19px; line-height: 1.55">
+<section class="hero" data-glow style="min-height: 920px; display: flex; flex-direction: column">
+<nav style="width: 100%; max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 26px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 36px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; color: #E8F4FA"><img src="img/icon.png" alt="" style="width: 38px; height: 38px; border-radius: 9px"><span style="font-size: 21px; font-weight: 700; letter-spacing: 5px">OFFGRID</span></a>
+<div style="flex: 1"></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 30px; font-size: 15px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase"><a href="#f4" style="color: #D3DCE2">Возможности</a><a href="#r4" style="color: #D3DCE2">Регионы</a><a href="privacy.html" style="color: #D3DCE2">Конфиденциальность</a></div>
+<span style="padding: 7px 14px; border-radius: 999px; background: rgba(14,22,30,0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(230,211,163,0.18); font-family: Menlo, 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #E6D3A3">СКОРО В APP STORE</span>
+</nav>
+<div id="top" style="flex: 1; max-width: 1100px; margin: 0 auto; padding: 70px 24px 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px">
+<span style="font-family: Menlo, 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 4px; color: #E6D3A3">НАВИГАТОР ДЛЯ БЕЗДОРОЖЬЯ</span>
+<h1 style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; text-shadow: 0 6px 40px rgba(0,0,0,0.45)">
+<span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(48px, 6vw, 88px); line-height: 1; color: #F1E3BF">Туда, где</span>
+<span style="font-size: clamp(56px, 8.5vw, 124px); line-height: 0.92; font-weight: 700; letter-spacing: 2px; text-transform: uppercase">кончается дорога</span>
+</h1>
+<div style="width: 120px; height: 1px; background: #E6D3A3"></div>
+<p style="margin: 0; max-width: 32em; font-size: 23px; color: #E2E9EE; text-shadow: 0 2px 18px rgba(0,0,0,0.55)">Маршруты для квадроциклов, багги и внедорожников. Карта, прокладка и голосовые подсказки — без интернета.</p>
+</div>
+</section>
+<section style="max-width: 1280px; margin: -250px auto 0; padding: 0 32px; position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px">
+<div style="flex: 1 1 260px; max-width: 300px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: rgba(14,22,30,0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(230,211,163,0.18); border-radius: 18px; padding: 20px 22px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 48px; line-height: 1; color: #E6D3A3">8</div><div style="color: #C2CDD5">областей работают без интернета</div></div>
+<div style="background: rgba(14,22,30,0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(230,211,163,0.18); border-radius: 18px; padding: 20px 22px"><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 48px; line-height: 1; color: #E6D3A3">3 млн</div><div style="color: #C2CDD5">участков дорог для прокладки</div></div>
+</div>
+<div style="position: relative; display: flex; justify-content: center; align-items: flex-end; width: 420px; max-width: 90vw">
+<img src="img/pine3d.svg" alt="" style="position: absolute; left: -90px; bottom: -10px; width: 300px; opacity: 0.95">
+<img src="img/app.png" alt="Главный экран OFFGRID" style="position: relative; width: 330px; max-width: 78vw; border-radius: 46px; border: 9px solid #141C25; box-shadow: 0 40px 120px rgba(0,0,0,0.7), 0 0 0 1px rgba(230,211,163,0.25)">
+</div>
+<div style="flex: 1 1 260px; max-width: 300px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: rgba(14,22,30,0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(230,211,163,0.18); border-radius: 18px; padding: 20px 22px; display: flex; gap: 14px; align-items: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E6D3A3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9 C 7 4.5 17 4.5 22 9 M5.5 12.5 C 9 9.5 15 9.5 18.5 12.5 M9 16 C 10.8 14.6 13.2 14.6 15 16 M3 3 L21 21"></path><circle cx="12" cy="19.5" r="1"></circle></svg><span style="color: #E2E9EE">Работает там, где пропадает связь</span></div>
+<div style="background: rgba(14,22,30,0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(230,211,163,0.18); border-radius: 18px; padding: 20px 22px; display: flex; gap: 14px; align-items: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E6D3A3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11 V8 A4 4 0 0 1 16 8 V11"></path></svg><span style="color: #E2E9EE">Без регистрации. Всё хранится на телефоне</span></div>
+</div>
+</section>
+<section class="band" data-glow style="margin-top: 110px; min-height: 440px; display: flex; align-items: center; border-top: 1px solid rgba(230,211,163,0.15); border-bottom: 1px solid rgba(230,211,163,0.15)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 60px 32px; width: 100%; box-sizing: border-box">
+<p style="margin: 0; max-width: 14em; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: clamp(40px, 5vw, 70px); line-height: 1.05">«Связь пропала — маршрут остался»</p>
+</div>
+</section>
+<section id="f4" style="max-width: 1280px; margin: 0 auto; padding: 110px 32px 60px; display: flex; flex-wrap: wrap; gap: 40px 80px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: Menlo, 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 3px; color: #8C9BAA">ВОЗМОЖНОСТИ</span>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(48px, 5vw, 76px); line-height: 0.95">Шесть причин <i style="color: #E6D3A3">взять с собой</i></h2>
+</div>
+<div style="flex: 2 1 600px; min-width: 0; display: flex; flex-direction: column; border-bottom: 1px solid rgba(230,211,163,0.18)"><div style="display: grid; grid-template-columns: 80px 64px minmax(0, 1fr); align-items: start; gap: 20px; padding: 28px 0; border-top: 1px solid rgba(230,211,163,0.18)">
+<span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 46px; line-height: 1; color: #E6D3A3">01</span>
+<span style="width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: rgba(14,22,30,0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(230,211,163,0.18)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E6D3A3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6 L9 3 L15 6 L21 3 V18 L15 21 L9 18 L3 21 Z M9 3 V18 M15 6 V21"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 25px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase">Карта без интернета</h3><p style="margin: 0; color: #AEBBC6">Подробная карта с рельефом уже внутри приложения. Спутник можно сохранить заранее кнопкой «Скачать эту область».</p></div>
+</div><div style="display: grid; grid-template-columns: 80px 64px minmax(0, 1fr); align-items: start; gap: 20px; padding: 28px 0; border-top: 1px solid rgba(230,211,163,0.18)">
+<span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 46px; line-height: 1; color: #E6D3A3">02</span>
+<span style="width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: rgba(14,22,30,0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(230,211,163,0.18)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E6D3A3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><path d="M8.5 18 H15 C 18 18 18 13 15 13 H9 C 6 13 6 8 9 8 H15.5"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 25px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase">Прокладка по бездорожью</h3><p style="margin: 0; color: #AEBBC6">По дорогам или по грунтовкам, лесом или полями, через броды или посуху — с учётом недавних дождей.</p></div>
+</div><div style="display: grid; grid-template-columns: 80px 64px minmax(0, 1fr); align-items: start; gap: 20px; padding: 28px 0; border-top: 1px solid rgba(230,211,163,0.18)">
+<span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 46px; line-height: 1; color: #E6D3A3">03</span>
+<span style="width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: rgba(14,22,30,0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(230,211,163,0.18)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E6D3A3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 L19 20 L12 16 L5 20 Z"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 25px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase">Навигация с голосом</h3><p style="margin: 0; color: #AEBBC6">«Через 150 метров поверните направо». При съезде с маршрута — перестроение в одно нажатие.</p></div>
+</div><div style="display: grid; grid-template-columns: 80px 64px minmax(0, 1fr); align-items: start; gap: 20px; padding: 28px 0; border-top: 1px solid rgba(230,211,163,0.18)">
+<span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 46px; line-height: 1; color: #E6D3A3">04</span>
+<span style="width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: rgba(14,22,30,0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(230,211,163,0.18)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E6D3A3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3.5"></circle></svg></span>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 25px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase">Запись поездок</h3><p style="margin: 0; color: #AEBBC6">Трек, время в движении, максимальная скорость и набор высоты. «Назад по треку» — обратно тем же путём.</p></div>
+</div><div style="display: grid; grid-template-columns: 80px 64px minmax(0, 1fr); align-items: start; gap: 20px; padding: 28px 0; border-top: 1px solid rgba(230,211,163,0.18)">
+<span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 46px; line-height: 1; color: #E6D3A3">05</span>
+<span style="width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: rgba(14,22,30,0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(230,211,163,0.18)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E6D3A3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 C12 21 5 14 5 9.5 A7 7 0 0 1 19 9.5 C19 14 12 21 12 21 Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></span>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 25px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase">Метки на карте</h3><p style="margin: 0; color: #AEBBC6">Брод, опасное место, стоянка, заправка, заметка. «Опасно» и «Брод» сразу учитываются в маршруте.</p></div>
+</div><div style="display: grid; grid-template-columns: 80px 64px minmax(0, 1fr); align-items: start; gap: 20px; padding: 28px 0; border-top: 1px solid rgba(230,211,163,0.18)">
+<span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 46px; line-height: 1; color: #E6D3A3">06</span>
+<span style="width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: rgba(14,22,30,0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(230,211,163,0.18)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E6D3A3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18 H21 M6 18 A6 6 0 0 1 18 18 M12 6 V8 M5 11 L6.5 12 M19 11 L17.5 12"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 25px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase">Предупреждение о закате</h3><p style="margin: 0; color: #AEBBC6">Время заката по геопозиции. Голос подскажет, когда пора разворачиваться, чтобы вернуться засветло.</p></div>
+</div></div>
+</section>
+<section id="r4" style="max-width: 1280px; margin: 0 auto; padding: 80px 32px 120px; display: flex; flex-direction: column; gap: 26px">
+<span style="font-family: Menlo, 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 3px; color: #8C9BAA">БЕЗ ИНТЕРНЕТА — 8 ОБЛАСТЕЙ</span>
+<p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(34px, 4vw, 58px); line-height: 1.15">Московская <span style="color: #E6D3A3">/</span> Тверская <span style="color: #E6D3A3">/</span> Ярославская <span style="color: #E6D3A3">/</span> Владимирская <span style="color: #E6D3A3">/</span> Рязанская <span style="color: #E6D3A3">/</span> Тульская <span style="color: #E6D3A3">/</span> Калужская <span style="color: #E6D3A3">/</span> Смоленская</p>
+<p style="margin: 0; color: #8C9BAA">Карта, рельеф и прокладка уже в приложении. Другие регионы — в планах.</p>
+</section>
+<footer style="border-top: 1px solid rgba(230,211,163,0.15); background: #05080C"><div style="max-width: 1280px; margin: 0 auto; padding: 36px 32px 44px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: #8C9BAA">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center"><span style="font-size: 18px; font-weight: 700; letter-spacing: 5px; color: #E8F4FA">OFFGRID</span><span>© 2026</span><a href="privacy.html">Политика конфиденциальности</a></div>
+<p style="margin: 0; max-width: 62em">Карты: © участники OpenStreetMap, Protomaps. Рельеф: Mapterhorn. Спутник: Sentinel-2 cloudless — s2maps.eu, EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), CC BY 4.0. Почвы: SoilGrids, ISRIC, CC BY 4.0. Осадки: Open-Meteo.com, CC BY 4.0.</p></div></footer>
+</div>
+<script>
+// Тёплый свет следует за курсором по всему сайту.
+// Над лесом и ночной полосой он разгорается в «солнце», на остальном сайте — мягкий фонарь.
+(function () {
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  var soft = document.querySelector('.light.soft'), sun = document.querySelector('.light.sun');
+  var root = document.documentElement;
+  var tx = 0, ty = 0, x = 0, y = 0, raf = null, first = true;
+  function loop() {
+    x += (tx - x) * 0.12; y += (ty - y) * 0.12;
+    root.style.setProperty('--lx', x + 'px'); root.style.setProperty('--ly', y + 'px');
+    raf = (Math.abs(tx - x) + Math.abs(ty - y) > 0.5) ? requestAnimationFrame(loop) : null;
+  }
+  document.addEventListener('pointermove', function (e) {
+    tx = e.clientX; ty = e.clientY;
+    if (first) { x = tx; y = ty; first = false; }
+    var forest = !!e.target.closest('[data-glow]');
+    sun.classList.toggle('on', forest);
+    soft.classList.toggle('on', !forest);
+    if (!raf) raf = requestAnimationFrame(loop);
+  });
+  document.documentElement.addEventListener('pointerleave', function () { sun.classList.remove('on'); soft.classList.remove('on'); });
+})();
+</script>
+</body>
+</html>
